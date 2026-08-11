@@ -42,6 +42,9 @@ class NMCParams:
 	#maximum environment steps
 	episode_steps: int = 100
 
+	#time-norm not necessarily equal to episode steps
+	time_normalization: int = 100
+
 	#whether to use nmc jumps (running SA, if false)
 	use_nmc: bool = struct.field(default = True, 
 													  	 pytree_node=False)
@@ -715,7 +718,7 @@ class NMCgym(environment.Environment):
 			
 			mag = magnetization.reshape(-1),
 
-			norm_time = jnp.array(state.time/params.episode_steps),
+			norm_time = jnp.array(state.time/params.time_normalization),
 			norm_best_e = best_e/self.nmc_setup.energy_scale,
 			norm_beta = state.beta/params.beta_f
 		)

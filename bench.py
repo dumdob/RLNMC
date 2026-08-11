@@ -197,14 +197,18 @@ def make_bench_nmc(Jh_list: List[Jhdata],
 		time_a = time.time()
 		if n_instances > 1:
 			if nmc_setup.use_lbp:
-				save_reset_name = f"{instance_names[0]}-{instance_names[-1]}_{nmc_setup.lbp_beta}_reset_{n_replicas}_{seed}_{algo_setup['algo']}.pkl"
+				save_reset_name = \
+					f"{instance_names[0]}-{instance_names[-1]}_{nmc_setup.lbp_beta}_reset_{n_replicas}_{seed}.pkl"
 			else:
-				save_reset_name = f"{instance_names[0]}-{instance_names[-1]}_de_reset_{n_replicas}_{seed}_{algo_setup['algo']}.pkl"
+				save_reset_name = \
+					f"{instance_names[0]}-{instance_names[-1]}_lf_reset_{n_replicas}_{seed}.pkl"
 		else:
 			if nmc_setup.use_lbp:
-				save_reset_name = f"{instance_names[0]}-{instance_names[0]}_{nmc_setup.lbp_beta}_reset_{n_replicas}_{seed}_{algo_setup['algo']}.pkl"
+				save_reset_name = \
+					f"{instance_names[0]}-{instance_names[0]}_{nmc_setup.lbp_beta}_reset_{n_replicas}_{seed}.pkl"
 			else:
-				save_reset_name = f"{instance_names[0]}-{instance_names[0]}_de_reset_{n_replicas}_{seed}_{algo_setup['algo']}.pkl"
+				save_reset_name = \
+					f"{instance_names[0]}-{instance_names[0]}_lf_reset_{n_replicas}_{seed}.pkl"
 
 		if not (save_config["save_data"]["reset"] == "load" and os.path.isfile(os.path.join(project_dir, save_reset_name))):
 			
@@ -836,6 +840,8 @@ if __name__ == "__main__":
 	if bench_config["algo_setup"]["algo"] in ["nmc", "rlnmc"]:
 		params = NMCParams(
 			episode_steps = problem_config["NMC"]["episode_steps"],
+			time_normalization = problem_config["NMC"]["time_normalization"],
+			
 			use_nmc = True,
 
 			nsw_reset = problem_config["NMC"]["nsw_reset"],

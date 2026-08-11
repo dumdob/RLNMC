@@ -19,6 +19,7 @@
 
 	"NMC": {
 		"episode_steps": 50,
+		"time_normalization": 50,
 
 		"nsw_reset": 20000,
 		

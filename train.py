@@ -500,7 +500,6 @@ def make_train(Jh_stacked: Jhdata,
 								log_prob = pi_bernoulli.log_prob(jnp.array(traj_batch.action_cand, dtype = pi.dtype))
 								log_prob = log_prob.reshape(traj_length, minibatch_size, n_instances, N0).sum(axis = 3)
 
-								#get the ration of probabolity per replica
 								ratio = jnp.exp(log_prob - traj_log_prob)
 
 								if train_setup["clip_eps"] != 0:
@@ -1084,6 +1083,8 @@ if __name__ == "__main__":
 
 	params = NMCParams(
 		episode_steps = problem_config["NMC"]["episode_steps"],
+		time_normalization = problem_config["NMC"]["time_normalization"],
+		
 		use_nmc = True,
 
 		nsw_reset = problem_config["NMC"]["nsw_reset"],

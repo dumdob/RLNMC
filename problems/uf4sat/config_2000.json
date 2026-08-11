@@ -5,22 +5,23 @@
 	},
 
 	"SA": {
-		"episode_steps": 200,
+		"episode_steps": 800,
 
-		"nsw_reset": 0,
+		"nsw_reset": 2400000,
 
 		"nmc_nsw_eq_phase": 1000,
 
 		"beta_i": 3.0,
 		"beta_f": 8.0,
 
-		"beta_start": 3.0
+		"beta_start": 6.75
 	},
 
 	"NMC": {
-		"episode_steps": 50,
+		"episode_steps": 800,
+		"time_normalization": 50,
 
-		"nsw_reset": 150000,
+		"nsw_reset": 2400000,
 		
 		"nmc_neq_cycles": 10,
 		"nmc_nsw_neq_phase": 30,
